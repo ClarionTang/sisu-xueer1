@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>恭喜完成《学而》篇学习</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #F5EFE3;
+    --bg-card: #FBF6EC;
+    --red: #8B2E2E;
+    --red-light: #A8443C;
+    --gold: #C8A24E;
+    --gold-light: #D9C37A;
+    --text: #3D2B1A;
+    --text-secondary: #6B5B4D;
+    --border: #E0D4B8;
+    --fixed-bar-h: 56px;
+  }
+
+  body {
+    font-family: 'Noto Serif SC', 'WenQuanYi Micro Hei', serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-top: var(--fixed-bar-h);
+  }
+
+  /* ========== 固定顶部栏 ========== */
+  .fixed-top-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--fixed-bar-h);
+    z-index: 1000;
+    background: linear-gradient(180deg, #F8F1E1 0%, #F0E6D2 100%);
+    border-bottom: 1.5px solid var(--gold-light);
+    box-shadow: 0 2px 12px rgba(139,46,46,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+  }
+  .fixed-top-bar .bar-left {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+  }
+  .portrait-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(139,46,46,0.15);
+    transition: all .2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .portrait-btn img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .portrait-btn:active {
+    transform: scale(0.92);
+    box-shadow: 0 1px 4px rgba(139,46,46,0.2);
+    border-color: var(--red);
+  }
+  .fixed-top-bar .bar-title {
+    flex: 1 1 auto;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .fixed-top-bar .bar-title .ai-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+    animation: aiPulse 2s ease infinite;
+  }
+  @keyframes aiPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(200,162,78,0.4); }
+    50%      { opacity: 0.6; box-shadow: 0 0 0 4px rgba(200,162,78,0); }
+  }
+  .fixed-top-bar .bar-right {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+  }
+  .bar-btn {
+    display: flex; align-items: center; gap: 4px;
+    padding: 7px 14px;
+    border: 1.5px solid #2A2A2A;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.6);
+    font-size: 13px; font-weight: 500;
+    color: #2A2A2A;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .2s;
+    white-space: nowrap; line-height: 1.2;
+  }
+  .bar-btn:active {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+  .bar-btn .btn-icon { font-size: 15px; line-height: 1; display: flex; align-items: center; }
+
+  /* 截图时由 JS 直接操作 style 属性，将 fixed 顶栏临时改为 absolute
+     保持 body 的 padding-top 不变，确保截图中顶栏位置与原始页面一致 */
+
+  /* 主容器 */
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+  }
+
+  /* 恭喜卡片 */
+  .congrats-card {
+    background: linear-gradient(160deg, #FDF8ED 0%, #F5ECD5 100%);
+    border: 1.5px solid var(--gold-light);
+    border-radius: 18px;
+    padding: 28px 22px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 24px;
+  }
+  .congrats-card::before {
+    content: '';
+    position: absolute; top: -40px; left: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(200,162,78,0.15) 0%, transparent 70%);
+  }
+  .congrats-card::after {
+    content: '';
+    position: absolute; bottom: -40px; right: -40px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(139,46,46,0.08) 0%, transparent 70%);
+  }
+  .congrats-icon { font-size: 20px; line-height: 1; margin-bottom: 0; position: relative; flex-shrink: 0; }
+  .congrats-title {
+    font-size: clamp(16px, 5.5vw, 20px); font-weight: 700; color: var(--red);
+    margin-bottom: 6px; position: relative; letter-spacing: 1px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    text-align: center; flex-wrap: nowrap;
+  }
+  .congrats-sub {
+    font-size: clamp(12px, 3.8vw, 14px); color: var(--text-secondary);
+    line-height: 1.7; position: relative;
+  }
+  .congrats-sub .highlight { color: var(--red); font-weight: 500; }
+
+  /* 恭喜卡片内的徽章区 */
+  .badge-inline {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--gold-light);
+    position: relative;
+  }
+  .badge-inline .badge-title { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; }
+  .badge-inline .badge-circle {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #D4D4D4, #B8B8B8);
+    margin: 0 auto 12px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: 3px solid #C0C0C0;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.1), 0 4px 16px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .badge-inline .badge-circle::before {
+    content: '';
+    position: absolute; inset: 5px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255,255,255,0.5);
+  }
+  .badge-inline .badge-circle .badge-icon { font-size: 24px; margin-bottom: 2px; opacity: 0.7; }
+  .badge-inline .badge-circle .badge-text { font-size: 12px; font-weight: 700; color: #666; letter-spacing: 2px; }
+  .badge-inline .badge-circle .badge-sub { font-size: 8px; color: #888; margin-top: 1px; }
+  .badge-inline .claim-btn {
+    display: inline-block;
+    padding: 11px 36px;
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    color: #fff;
+    font-size: 14px; font-weight: 700;
+    border: none; border-radius: 24px;
+    cursor: pointer; letter-spacing: 2px;
+    box-shadow: 0 3px 12px rgba(139,46,46,0.3);
+    transition: transform .2s, box-shadow .2s;
+    font-family: inherit;
+  }
+  .badge-inline .claim-btn:active { transform: scale(0.96); box-shadow: 0 2px 6px rgba(139,46,46,0.3); }
+  .badge-inline .share-tip {
+    font-size: 11px; color: #B8A98E;
+    margin-top: 10px;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+
+  /* 徽章点亮状态 */
+  .badge-inline .badge-circle.earned {
+    background: linear-gradient(145deg, #FFD700, #DAA520) !important;
+    border-color: #B8860B !important;
+    box-shadow: 0 0 20px rgba(255,215,0,0.5), inset 0 2px 8px rgba(255,255,255,0.3) !important;
+    animation: badgeGlow 2s ease-in-out infinite;
+  }
+  .badge-inline .badge-circle.earned .badge-icon { opacity: 1 !important; font-size: 28px !important; }
+  .badge-inline .badge-circle.earned .badge-text { color: #5B3A00 !important; }
+  .badge-inline .badge-circle.earned .badge-sub { color: #7B5A10 !important; }
+  @keyframes badgeGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.15); }
+  }
+
+  /* 装饰线 */
+  .deco-line {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; margin: 20px 0 4px; position: relative;
+  }
+  .deco-line .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .deco-line .diamond { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+  /* 家庭讨论区 */
+  .section-title {
+    font-size: 17px; font-weight: 700; color: var(--red);
+    margin: 24px 0 14px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    text-align: center;
+  }
+  .section-title .icon { font-size: 20px; }
+
+  .discussion-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .discussion-label {
+    font-size: 13px; color: var(--gold); font-weight: 500;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .discussion-label .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+  .discussion-input {
+    width: 100%; min-height: 56px;
+    background: #FFFDF7;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px; color: var(--text-secondary);
+    line-height: 1.6; resize: none; font-family: inherit;
+  }
+  .discussion-input:focus { outline: none; border-color: var(--gold); background: #FFF; }
+
+  /* 行动指导文字 */
+  .guide-text {
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFF3D6 100%);
+    border: 1px solid var(--gold-light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.8;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(200,162,78,0.1);
+  }
+  .guide-text .guide-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+
+
+  /* 徽章区（保留原样式供弹窗使用） */
+  .badge-section {
+    text-align: center;
+    margin: 30px 0 20px;
+    padding: 24px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .badge-title { font-size: 15px; color: var(--text-secondary); margin-bottom: 16px; }
+  .badge-circle {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #D4D4D4, #B8B8B8);
+    margin: 0 auto 16px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: 3px solid #C0C0C0;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.1), 0 4px 16px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .badge-circle::before {
+    content: '';
+    position: absolute; inset: 6px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255,255,255,0.5);
+  }
+  .badge-circle .badge-icon { font-size: 28px; margin-bottom: 4px; opacity: 0.7; }
+  .badge-circle .badge-text { font-size: 13px; font-weight: 700; color: #666; letter-spacing: 2px; }
+  .badge-circle .badge-sub { font-size: 9px; color: #888; margin-top: 2px; }
+
+  .claim-btn {
+    display: inline-block;
+    padding: 13px 42px;
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    color: #fff;
+    font-size: 15px; font-weight: 700;
+    border: none; border-radius: 28px;
+    cursor: pointer; letter-spacing: 2px;
+    box-shadow: 0 4px 16px rgba(139,46,46,0.3);
+    transition: transform .2s, box-shadow .2s;
+    font-family: inherit;
+  }
+  .claim-btn:active { transform: scale(0.96); box-shadow: 0 2px 8px rgba(139,46,46,0.3); }
+
+  .share-tip {
+    font-size: 12px; color: #B8A98E;
+    margin-top: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  /* 底部 */
+  /* 动画 */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .congrats-card  { animation: fadeInUp .6s ease both; }
+  .discussion-card { animation: fadeInUp .5s ease .15s both; }
+  .badge-section  { animation: fadeInUp .5s ease .45s both; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+  }
+  .claim-btn:hover { animation: pulse 1.6s ease infinite; }
+
+  /* 弹窗 */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 999;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--bg);
+    border-radius: 18px;
+    padding: 30px 24px 24px;
+    text-align: center;
+    width: 80%; max-width: 320px;
+    border: 2px solid var(--gold);
+    animation: fadeInUp .35s ease;
+  }
+  .modal .badge-circle {
+    background: linear-gradient(145deg, #FFD700, #DAA520);
+    border-color: #B8860B;
+    margin-bottom: 14px;
+  }
+  .modal .badge-circle .badge-icon { opacity: 1; }
+  .modal .badge-circle .badge-text { color: #5B3A00; }
+  .modal .badge-circle .badge-sub  { color: #7B5A10; }
+  .modal h3 { font-size: 18px; color: var(--red); margin-bottom: 8px; }
+  .modal p  { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .modal .close-btn {
+    margin-top: 18px;
+    padding: 10px 36px;
+    background: var(--red); color: #fff;
+    border: none; border-radius: 24px;
+    font-size: 14px; cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* Toast */
+  .toast {
+    display: none;
+    position: fixed;
+    top: 70px; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(61,43,26,0.88);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 24px;
+    font-size: 13px;
+    z-index: 2000;
+    letter-spacing: 1px;
+    animation: fadeInUp .3s ease;
+  }
+  .toast.show { display: block; }
+
+  /* 响应式 */
+  @media (max-width: 380px) {
+    .fixed-top-bar .bar-title { font-size: 14px; }
+    .bar-btn { padding: 6px 10px; font-size: 12px; }
+    .bar-btn .btn-icon { font-size: 13px; }
+    .congrats-card { padding: 22px 14px 20px; }
+    .congrats-title { gap: 4px; letter-spacing: 0.5px; }
+  }
+  @media (max-width: 340px) {
+    .congrats-title { font-size: 15px !important; gap: 3px; }
+    .congrats-icon { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 固定顶部栏 ========== -->
+<div class="fixed-top-bar">
+  <div class="bar-left">
+    <button class="portrait-btn" onclick="handlePortrait()" title="樊登人像">
+      <img src="fandeng_portrait.png" alt="樊登人像">
+    </button>
+  </div>
+  <div class="bar-title">
+    <span class="ai-dot"></span>
+    四书家庭共学助手
+  </div>
+  <div class="bar-right">
+    <button class="bar-btn" onclick="handleSave()" id="saveBtn">
+      <span class="btn-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+      </span>
+      保存到相册
+    </button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<div class="container" id="captureArea">
+
+  <!-- 恭喜卡片 -->
+  <div class="congrats-card">
+    <div class="congrats-title"><span class="congrats-icon">🎉</span>恭喜你完成《学而》篇的学习</div>
+    <div class="congrats-sub">
+      快来跟<span class="highlight">家人</span>一起讨论，集学习徽章！
+    </div>
+
+    <!-- 徽章区（已移至恭喜卡片内） -->
+    <div class="badge-inline">
+      <div class="badge-title">《论语·学而》学习徽章</div>
+      <div class="badge-circle" id="badgeCircle">
+        <div class="badge-icon">🏅</div>
+        <div class="badge-text">好学</div>
+        <div class="badge-sub">《论语·学而》</div>
+      </div>
+      <button class="claim-btn" onclick="claimBadge()" id="claimBtn">领取学习徽章</button>
+    </div>
+  </div>
+
+  <div class="deco-line">
+    <div class="line"></div>
+    <div class="diamond"></div>
+    <div class="line"></div>
+  </div>
+
+  <!-- 家庭讨论区 -->
+  <div class="section-title"><span class="icon">💬</span> 家庭讨论区</div>
+
+  <!-- 行动指导① -->
+  <div class="guide-text" style="background: linear-gradient(135deg, #FFF8E7 0%, #FFF3D6 100%) !important; border: 1px solid #E8D5A3 !important; border-radius: 12px; padding: 14px 16px; margin: 14px 0 16px 0; font-size: 13px; color: #5D4037 !important; line-height: 1.8; display: flex; align-items: flex-start; gap: 8px; box-shadow: 0 2px 8px rgba(200,162,78,0.1) !important;">
+    <span class="guide-icon" style="font-size:16px; flex-shrink:0; margin-top:1px;">💡</span>
+    听完这一篇，和孩子一起想一想：哪句话最有感触？放到今天的学习、生活、相处里，对你的启发是什么？
+  </div>
+
+  <div class="discussion-card">
+    <div class="discussion-label"><span class="dot"></span> 成年人：</div>
+    <textarea class="discussion-input" placeholder="例如：学而时习之，不亦说乎？温故而知新，让我明白持续学习的重要性……"></textarea>
+  </div>
+
+  <div class="discussion-card">
+    <div class="discussion-label"><span class="dot"></span> 孩子：</div>
+    <textarea class="discussion-input" placeholder="例如：我学到了要和朋友们好好相处，做个有礼貌的好孩子……"></textarea>
+  </div>
+
+</div>
+
+<!-- 弹窗 -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="badge-circle">
+      <div class="badge-icon">🏅</div>
+      <div class="badge-text">好学</div>
+      <div class="badge-sub">《论语·学而》</div>
+    </div>
+    <h3>🎊 恭喜获得徽章！</h3>
+    <p>你已成功解锁《论语·学而》"好学"徽章，可前往个人中心查看并分享给好友。</p>
+    <button class="close-btn" onclick="closeModal()">我知道了</button>
+  </div>
+</div>
+
+<script>
+  /* ========== 弹窗/Toast/其他逻辑 ========== */
+  function claimBadge() {
+    // 点亮徽章
+    const circle = document.getElementById('badgeCircle');
+    circle.classList.add('earned');
+    // 按钮变为已领取
+    const btn = document.getElementById('claimBtn');
+    btn.textContent = '已领取 ✓';
+    btn.disabled = true;
+    btn.style.background = '#999';
+    // Toast提示
+    showToast('恭喜获得"好学"徽章！🏅');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+  }
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function handlePortrait() {
+    showToast('正在生成樊登人像…');
+    setTimeout(() => showToast('人像生成功能即将上线'), 1800);
+  }
+
+  /* ========== 保存到相册（截图整个页面并下载） ========== */
+  function handleSave() {
+    const saveBtn = document.getElementById('saveBtn');
+    const originalText = saveBtn.innerHTML;
+    const toastEl = document.getElementById('toast');
+
+    // 防重复点击
+    if (saveBtn.disabled) return;
+
+    // 检查 html2canvas 是否加载
+    if (typeof html2canvas === 'undefined') {
+      showToast('截图功能加载中，请稍后重试');
+      return;
+    }
+
+    // ===== 截图前：隐藏所有可能在截图中出现的多余元素 =====
+    // 1. 隐藏 Toast（避免"正在生成截图"等文字被截入图片）
+    toastEl.classList.remove('show');
+    // 2. 隐藏弹窗（如果处于打开状态）
+    document.getElementById('modal').classList.remove('show');
+    // 3. 暂停所有 CSS 动画（避免截到动画中间态）
+    document.body.style.setProperty('animation-play-state', 'paused');
+    document.body.style.setProperty('-webkit-animation-play-state', 'paused');
+    // 4. 隐藏 ai-dot 的脉冲动画
+    const aiDot = document.querySelector('.ai-dot');
+    if (aiDot) aiDot.style.animation = 'none';
+    // 5. 关闭徽章发光动画
+    const earnedBadge = document.querySelector('.badge-circle.earned');
+    if (earnedBadge) earnedBadge.style.animation = 'none';
+
+    // 6. 将 fixed 顶栏改为 absolute，保持视觉位置不变
+    //    html2canvas 对 position:fixed 渲染有bug，会偏移或截不到
+    //    改为 absolute 后，顶栏仍在文档流正确位置，body 的 padding-top 保持不变
+    const topBar = document.querySelector('.fixed-top-bar');
+    topBar.style.position = 'absolute';
+    topBar.style.top = '0';
+    topBar.style.left = '0';
+    topBar.style.right = '0';
+
+    // 使用 setTimeout 让样式变更生效
+    setTimeout(() => {
+      const captureTarget = document.body;
+
+      html2canvas(captureTarget, {
+        backgroundColor: '#F5EFE3',
+        scale: 2,                    // 2倍超清
+        useCORS: true,               // 允许跨域图片
+        allowTaint: false,
+        logging: false,
+        width: captureTarget.scrollWidth,
+        height: captureTarget.scrollHeight,
+        windowWidth: captureTarget.scrollWidth,
+        windowHeight: captureTarget.scrollHeight,
+        scrollX: 0,
+        scrollY: 0
+      }).then(canvas => {
+        // ===== 截图完成：恢复所有样式 =====
+        topBar.style.position = '';
+        topBar.style.top = '';
+        topBar.style.left = '';
+        topBar.style.right = '';
+        document.body.style.removeProperty('animation-play-state');
+        document.body.style.removeProperty('-webkit-animation-play-state');
+        if (aiDot) aiDot.style.animation = '';
+        if (earnedBadge) earnedBadge.style.animation = '';
+
+        const dataURL = canvas.toDataURL('image/png');
+
+        // 生成文件名
+        const timestamp = new Date().getTime();
+        const filename = '学而篇学习卡片_' + timestamp + '.png';
+
+        // PC端：使用 a 标签 download 属性下载
+        if (!isMobileDevice()) {
+          const link = document.createElement('a');
+          link.href = dataURL;
+          link.download = filename;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          // 下载触发后再显示成功提示
+          showToast('保存成功 ✅');
+        } else {
+          // 移动端：打开新标签页让用户长按保存
+          const w = window.open('', '_blank');
+          if (w) {
+            w.document.write(
+              '<html><head><title>长按图片保存到相册</title>' +
+              '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+              '<style>body{margin:0;padding:20px;background:#F5EFE3;text-align:center;font-family:sans-serif;}' +
+              'img{max-width:100%;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.15);}' +
+              '.tip{margin-top:16px;font-size:14px;color:#8B2E2E;}</style></head>' +
+              '<body><img src="' + dataURL + '" alt="学习卡片">' +
+              '<div class="tip">👆 长按上方图片，选择"保存到相册"</div></body></html>'
+            );
+            w.document.close();
+            showToast('请长按图片保存 ✅');
+          } else {
+            // 弹窗被拦截时的降级方案：直接下载
+            const link = document.createElement('a');
+            link.href = dataURL;
+            link.download = filename;
+            link.click();
+            showToast('保存成功 ✅');
+          }
+        }
+      }).catch(err => {
+        // 恢复样式
+        topBar.style.position = '';
+        topBar.style.top = '';
+        topBar.style.left = '';
+        topBar.style.right = '';
+        document.body.style.removeProperty('animation-play-state');
+        document.body.style.removeProperty('-webkit-animation-play-state');
+        if (aiDot) aiDot.style.animation = '';
+        if (earnedBadge) earnedBadge.style.animation = '';
+        console.error('截图失败:', err);
+        showToast('保存失败，请重试');
+      });
+    }, 150);
+  }
+
+  /* ========== 判断是否为移动设备 ========== */
+  function isMobileDevice() {
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+           ('ontouchstart' in window && window.innerWidth < 768);
+  }
+</script>
+<!-- VERSION: 2026-04-15-v22 移除樊老师聊天板块 -->
+
+</body>
+</html>
